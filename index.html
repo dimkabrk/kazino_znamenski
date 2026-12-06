@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090909">
+    <title>Знаменский Casino</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="casino">
+        <header class="header">
+            <div class="logo">♛ ЗНАМЕНСКИЙ CASINO</div>
+            <div class="subtitle">ТВОЯ УДАЧА — ТВОЯ ПРОБЛЕМА</div>
+        </header>
+
+        <section class="balance-card">
+            <div class="balance-label">ВАШ БАЛАНС</div>
+            <div class="balance"><span id="balance">1 000</span><span class="coin">ⓩ</span></div>
+            <div class="currency">Знаменские монеты</div>
+        </section>
+
+        <section class="game">
+            <h1>ИСПЫТАЙ СВОЮ УДАЧУ</h1>
+            <p class="description">Крути барабан и забирай виртуальный выигрыш</p>
+
+            <div class="slot-machine" aria-live="polite">
+                <div class="slot" id="slot1">🍒</div>
+                <div class="slot" id="slot2">💎</div>
+                <div class="slot" id="slot3">🍀</div>
+            </div>
+
+            <button id="spinButton" class="spin-button" type="button">
+                <span class="button-icon">✦</span>
+                <span class="button-label">КРУТИТЬ БАРАБАН</span>
+                <span class="button-price">100 ⓩ</span>
+            </button>
+            <div class="hint">ИСПЫТАЙ СВОЮ УДАЧУ</div>
+            <div id="result" class="result" aria-live="polite">Готов испытать удачу?</div>
+        </section>
+
+        <section class="prizes">
+            <h2>ТАБЛИЦА ВЫИГРЫШЕЙ</h2>
+            <div class="prize-row"><span>🍒 Вишня</span><b>+50 ⓩ</b></div>
+            <div class="prize-row"><span>🍀 Клевер</span><b>+100 ⓩ</b></div>
+            <div class="prize-row"><span>⭐ Звезда</span><b>+200 ⓩ</b></div>
+            <div class="prize-row"><span>🔔 Колокол</span><b>+500 ⓩ</b></div>
+            <div class="prize-row"><span>💎 Алмаз</span><b>+1000 ⓩ</b></div>
+            <div class="prize-row jackpot"><span>👑 Три короны</span><b>+5000 ⓩ</b></div>
+        </section>
+
+        <footer>
+            ЗНАМЕНСКИЙ CASINO © 2026<br>
+            Только виртуальные монеты. Реальных ставок и выплат нет.
+        </footer>
+    </main>
+
+    <div id="errorModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="errorTitle">
+        <div class="modal-content">
+            <div class="error-icon">💀</div>
+            <h2 id="errorTitle">ТЫ ЧТО, БАНКРОТ?</h2>
+            <p>У тебя закончились Знаменские монеты.</p>
+            <p class="insult">Даже игровой автомат понял, что ты безнадёжен. Иди заработай хотя бы на виртуальную сосиску.</p>
+            <button id="closeModal" type="button">ПОНЯТНО, Я НИЩИЙ</button>
+        </div>
+    </div>
+
+    <!-- Если у тебя есть легальный аудиофайл песни, назови его music.mp3
+         и положи рядом с index.html. Без файла игра работает со звуковыми эффектами. -->
+    <audio id="spinMusic" src="music.mp3" preload="auto" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

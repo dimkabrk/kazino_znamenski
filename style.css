@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    color-scheme: dark;
+    --bg: #090909;
+    --panel: #111111;
+    --border: #292929;
+    --gold: #d9b45b;
+    --gold-light: #f0cc77;
+    --muted: #888888;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 42px 18px;
+    background: var(--bg);
+    color: #f5f5f5;
+    font-family: 'Unbounded', sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+button {
+    font: inherit;
+}
+
+.casino {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.header {
+    margin: 12px 0 38px;
+}
+
+.logo {
+    color: #fff;
+    font-size: clamp(17px, 4vw, 23px);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.balance-card,
+.game,
+.prizes {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.balance-card {
+    padding: 30px 18px;
+    margin-bottom: 18px;
+}
+
+.balance-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.balance {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 15px 0 9px;
+    color: var(--gold);
+    font-size: clamp(39px, 10vw, 53px);
+    font-weight: 700;
+    letter-spacing: -3px;
+    overflow-wrap: anywhere;
+}
+
+.coin {
+    font-size: 27px;
+    letter-spacing: 0;
+}
+
+.currency {
+    color: #888;
+    font-size: 11px;
+}
+
+.game {
+    padding: 32px 22px 25px;
+}
+
+.game h1 {
+    font-size: clamp(14px, 3.8vw, 17px);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.description {
+    margin-top: 12px;
+    color: #888;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.slot-machine {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 34px 0 29px;
+}
+
+.slot {
+    width: 30%;
+    max-width: 108px;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #090909;
+    border: 1px solid #383838;
+    border-radius: 11px;
+    font-size: clamp(31px, 9vw, 46px);
+}
+
+.slot.spinning {
+    animation: shake .12s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translateY(-3px); }
+    50% { transform: translateY(3px); }
+    100% { transform: translateY(-3px); }
+}
+
+.spin-button {
+    position: relative;
+    width: 100%;
+    min-height: 70px;
+    padding: 16px 75px 16px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--gold);
+    color: #090909;
+    border: 1px solid var(--gold);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, opacity .2s ease;
+}
+
+.spin-button:hover:not(:disabled) {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+}
+
+.spin-button:active:not(:disabled) {
+    transform: scale(.98);
+}
+
+.spin-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.button-icon {
+    font-size: 19px;
+}
+
+.button-price {
+    position: absolute;
+    right: 14px;
+    font-size: 9px;
+    opacity: .65;
+    white-space: nowrap;
+}
+
+.hint {
+    margin-top: 15px;
+    color: #666;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.result {
+    min-height: 38px;
+    margin-top: 18px;
+    color: #aaa;
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.prizes {
+    margin-top: 18px;
+    padding: 24px;
+    text-align: left;
+}
+
+.prizes h2 {
+    margin-bottom: 15px;
+    color: #888;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.prize-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #292929;
+    color: #bbb;
+    font-size: 11px;
+}
+
+.prize-row:last-child {
+    border-bottom: 0;
+}
+
+.prize-row b {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.jackpot {
+    color: #fff;
+}
+
+footer {
+    margin: 26px 0 8px;
+    color: #555;
+    font-size: 8px;
+    line-height: 2.2;
+    letter-spacing: .2px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, .88);
+    backdrop-filter: blur(6px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 390px;
+    padding: 35px 24px;
+    background: #111;
+    border: 1px solid #353535;
+    border-radius: 14px;
+    text-align: center;
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.error-icon {
+    margin-bottom: 18px;
+    font-size: 45px;
+}
+
+.modal-content h2 {
+    margin-bottom: 16px;
+    color: var(--gold);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.modal-content p {
+    color: #aaa;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.modal-content .insult {
+    margin: 15px 0 24px;
+    color: #ccc;
+}
+
+.modal-content button {
+    width: 100%;
+    min-height: 54px;
+    padding: 13px;
+    background: var(--gold);
+    color: #090909;
+    border: 0;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-content button:hover {
+    background: var(--gold-light);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 28px 13px;
+    }
+
+    .header {
+        margin: 8px 0 27px;
+    }
+
+    .balance-card {
+        padding: 27px 14px;
+    }
+
+    .game {
+        padding: 27px 14px 22px;
+    }
+
+    .slot-machine {
+        gap: 7px;
+        margin: 29px 0 25px;
+    }
+
+    .spin-button {
+        min-height: 66px;
+        padding-left: 35px;
+        padding-right: 66px;
+        font-size: 10px;
+    }
+
+    .button-price {
+        right: 10px;
+        font-size: 8px;
+    }
+
+    .prizes {
+        padding: 21px 17px;
+    }
+
+    .prize-row {
+        padding: 16px 0;
+        font-size: 10px;
+    }
+
+    .prize-row b {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 22px 10px;
+    }
+
+    .game {
+        padding-inline: 11px;
+    }
+
+    .slot-machine {
+        gap: 5px;
+    }
+
+    .slot {
+        font-size: 29px;
+    }
+
+    .spin-button {
+        padding-left: 28px;
+        padding-right: 60px;
+        font-size: 9px;
+    }
+
+    .prizes {
+        padding-inline: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
